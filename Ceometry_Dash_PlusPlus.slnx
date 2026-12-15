@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Ceometry_Dash_PlusPlus/Ceometry_Dash_PlusPlus.vcxproj" />
+  <Project Path="Ceometry_Dash_PlusPlus/Ceometry_Dash_PlusPlus.vcxproj" Id="a4fd11fa-2d99-4b30-a3ca-9e759b6588db" />
 </Solution>

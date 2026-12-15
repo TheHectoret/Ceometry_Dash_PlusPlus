@@ -29,13 +29,11 @@
     <ClInclude Include="CD++.h">
       <Filter>File di intestazione</Filter>
     </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>File di intestazione</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="LICENSE.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <Image Include="..\..\..\..\Downloads\Arrow_StudiosGIF.gif">
-      <Filter>File di risorse</Filter>
-    </Image>
   </ItemGroup>
 </Project>
