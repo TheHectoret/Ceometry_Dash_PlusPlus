@@ -8,7 +8,7 @@
 #include "resource.h"
 using namespace std;
 
-/*bool LoadFontFile(const wchar_t* file, const char* alias, int sizePt)
+bool LoadFontFile(const wchar_t* file, const char* alias, int sizePt)
 {
     // Percorso relativo: prima la cartella corrente, poi quella dell'exe
     wstring path = file;
@@ -39,7 +39,7 @@ using namespace std;
     lock_guard<mutex> lock(imm2d_bitmapLock);
     imm2d_fonts[{ alias, sizePt }] = move(font);
     return true;
-}*/
+}
 
 void notGoodImage() {
 	Clear(Red);
@@ -71,5 +71,7 @@ void arrowStudios() {
 
 void loadingScreen() {
 	Clear(Blue);
+    LoadFontFile("./FONTS/OXYGENE1.TTF", "OxygeneTitolo", 75);
+    LoadFontFile(".FONTS/PUSAB.otf", "Pusab", 75);
 	DrawString(IMM2D_WIDTH / 2, (IMM2D_HEIGHT / 2) - 75, "CEOMETRY DASH ++", "Oxygene 1", 75, Green, true);
 }
