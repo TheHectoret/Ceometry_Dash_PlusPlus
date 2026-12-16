@@ -145,6 +145,7 @@
   <ItemGroup>
     <ClInclude Include="CD++.h" />
     <ClInclude Include="immediate2d.h" />
+    <ClInclude Include="miniaudio.h" />
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>

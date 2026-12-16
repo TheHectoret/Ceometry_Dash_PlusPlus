@@ -3,3 +3,5 @@
 void arrowStudios();
 
 void notGoodImage();
+
+void loadingScreen();
