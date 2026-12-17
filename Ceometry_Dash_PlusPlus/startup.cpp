@@ -5,7 +5,7 @@
 #include "CD++.h"
 #include "MyImmediate.h"
 #include "miniaudio.h"
-#undef LoadImage
+#undef LoadImage  // Sdefinisco la LoadImage di miniaudio
 
 using namespace std;
 
@@ -44,6 +44,6 @@ void arrowStudios() {
 void loadingScreen() {
 	Clear(Blue);
 	LoadFontFile(L"./FONTS/OXYGENE1.TTF", "OxygeneTitolo", 75);
-	LoadFontFile(L".FONTS/PUSAB.otf", "Pusab", 75);
+	LoadFontFile(L"./FONTS/PUSAB.otf", "Pusab", 75);
 	DrawString(IMM2D_WIDTH / 2, (IMM2D_HEIGHT / 2) - 75, "CEOMETRY DASH ++", "OxygeneTitolo", 75, Green, true);
 }
