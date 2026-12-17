@@ -35,6 +35,9 @@
     <ClInclude Include="miniaudio.h">
       <Filter>File di intestazione</Filter>
     </ClInclude>
+    <ClInclude Include="MyImmediate.h">
+      <Filter>File di intestazione</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="LICENSE.txt" />
