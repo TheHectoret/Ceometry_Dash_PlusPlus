@@ -37,9 +37,6 @@ bool LoadFontFile(const wchar_t* file, const char* alias, int sizePt) {
     lock_guard<mutex> lock(imm2d_bitmapLock);
     imm2d_fonts[{ alias, sizePt }] = move(font);
     return true;
-
-
-}  // DA IMPLEMENTARE in immediate2D.h
-
+}
 
 #endif // DEBUG
