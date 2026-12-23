@@ -1,0 +1,82 @@
+# ENHANCED BY MISTRAL VIBE
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+name: MSBuild
+
+# Run this workflow whenever code is pushed to, or a pull request targets, the master branch.
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+env:
+  # Path to the solution file, relative to the repository root.
+  SOLUTION_FILE_PATH: .
+
+  # Build configuration type. Release produces an optimized binary.
+  # To cover multiple configurations, convert this into a build matrix:
+  # https://docs.github.com/actions/learn-github-actions/managing-complex-workflows#using-a-build-matrix
+  BUILD_CONFIGURATION: Release
+
+permissions:
+  # The workflow only needs read access to the repository contents.
+  contents: read
+
+jobs:
+  build:
+    # Use the latest available Windows runner, which includes the Visual Studio Build Tools.
+    runs-on: windows-latest
+
+    steps:
+    # Step 1: Download the repository source code onto the runner.
+    - uses: actions/checkout@v4
+
+    # Step 2: Locate MSBuild and add it to the system PATH so it can be invoked from the command line.
+    - name: Add MSBuild to PATH
+      uses: microsoft/setup-msbuild@v1.0.2
+
+    # Step 3: Download and restore all NuGet packages referenced by the solution.
+    - name: Restore NuGet packages
+      working-directory: ${{env.GITHUB_WORKSPACE}}
+      run: nuget restore ${{env.SOLUTION_FILE_PATH}}
+
+    # Step 4: Compile the solution in Release mode using all available CPU cores (/m).
+    - name: Build
+      working-directory: ${{env.GITHUB_WORKSPACE}}
+      # Additional MSBuild options (platform, verbosity, etc.) can be added to the command line here.
+      # See https://docs.microsoft.com/visualstudio/msbuild/msbuild-command-line-reference
+      run: msbuild /m /p:Configuration=${{env.BUILD_CONFIGURATION}} ${{env.SOLUTION_FILE_PATH}}
+
+    # Step 5: Create a staging directory and copy the compiled executable plus all resource folders into it.
+    - name: Prepare release package
+      shell: pwsh
+      run: |
+        # Create a clean staging folder for the distributable package.
+        $staging = "release-package"
+        New-Item -ItemType Directory -Force -Path $staging
+
+        # Copy the built executable from the MSBuild output directory.
+        # The glob pattern matches any .exe produced under the Release folder.
+        Copy-Item "**/${{env.BUILD_CONFIGURATION}}/*.exe" $staging
+
+        # Copy the resource folders (fonts and images) so they sit next to the executable.
+        Copy-Item -Recurse "Ceometry_Dash_PlusPlus/FONTS" "$staging/FONTS"
+        Copy-Item -Recurse "Ceometry_Dash_PlusPlus/Images" "$staging/Images"
+
+    # Step 6: Compress the staging folder into a single ZIP archive.
+    - name: Create ZIP archive
+      shell: pwsh
+      run: |
+        Compress-Archive -Path "release-package/*" -DestinationPath "ceometry-dash-plusplus.zip" -Force
+
+    # Step 7: Upload the ZIP archive as a downloadable artifact that persists for 30 days.
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: ceometry-dash-plusplus-build
+        path: ceometry-dash-plusplus.zip
+        retention-days: 30
