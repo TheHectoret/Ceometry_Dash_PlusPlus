@@ -19,6 +19,9 @@ void run() {
 
 	arrowStudios();
 	loadingScreen();
+	mainScreen();
+
+	return;
 }
 
 /* APPUNTI DA DARE

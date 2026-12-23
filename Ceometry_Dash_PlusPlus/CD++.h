@@ -1,7 +1,5 @@
 #pragma once
 
-// CONSTEXPR ZONE
-
 constexpr short XMIDDLE = (IMM2D_WIDTH / 2);
 constexpr short YMIDDLE = (IMM2D_HEIGHT / 2);
 
@@ -20,6 +18,8 @@ void mainScreen();
 void loadingBar(short progress);
 
 void generalError();
+
+bool isAnyMousePressed(bool mouseClick);
 
 //////////////////////////////////////////////////////////
 
@@ -44,6 +44,15 @@ void generalError() {
 
 float partialPerc(float percentage, float total) {
 	return (total * percentage) / 100;
+}
+
+bool isAnyMousePressed(bool mouseClick) {
+	if (mouseClick == true) {
+		return false;
+	}
+	else {
+		return true;
+	}
 }
 
 

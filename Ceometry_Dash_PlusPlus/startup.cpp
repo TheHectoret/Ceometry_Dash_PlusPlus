@@ -12,27 +12,9 @@
 
 using namespace std;
 
-//float partialPerc(float percentage, float total) {
-//	return (total * percentage) / 100;
-//}
-
-//void notGoodImage() {
-//	Clear(Red);
-//	DrawString((IMM2D_WIDTH - IMM2D_WIDTH / 2), (IMM2D_HEIGHT - IMM2D_HEIGHT / 2), "AN IMAGE IS INVALID", "Arial", 95, Black, true);
-//
-//	return;
-//}
-
-//void generalError() {
-//	Clear(Red);
-//	DrawString((IMM2D_WIDTH - IMM2D_WIDTH / 2), (IMM2D_HEIGHT - IMM2D_HEIGHT / 2), "A GENERAL ERROR HAS OCCURRED", "Arial", 50, Black, true);
-//
-//	return;
-//}
-
 void arrowStudios() {
-	Image logo = LoadImage("./Images/Arrow_StudiosGIF.gif");
-	Image cppTeam = LoadImage("./Images/Approved C++.png");
+	Image logo = LoadImage("./resources/images/gifs/Arrow_StudiosGIF.gif");
+	Image cppTeam = LoadImage("./resources/images/static/menu/Approved C++.png");
 
 	//Image logo = 0;
 	//Image cppTeam = 0;
@@ -56,7 +38,7 @@ void arrowStudios() {
 }
 
 void loadingScreen() {
-	Image background = LoadImage("./Images/blueBackground.png");
+	Image background = LoadImage("./resources/images/static/menu/blueBackground.png");
 	//Clear(Blue);
 	DrawImage(0, 0, background);
 
@@ -66,11 +48,10 @@ void loadingScreen() {
 	DrawArc(XMIDDLE - 150, YMIDDLE + 110, 10, 3, MakeColor(0xEF, 0xE3, 0x79), Tau / 4, 3 * Tau / 4);
 	DrawArc(XMIDDLE + 150, YMIDDLE + 110, 10, 3, MakeColor(0xEF, 0xE3, 0x79), -Tau / 4, Tau / 4);
 	
-
-	LoadFontFile(L"./FONTS/OXYGENE1.TTF", "OxygeneTitolo", 75);
-	LoadFontFile(L"./FONTS/PUSAB.otf", "Pusab", 25);
-	Image title = LoadImage("./Images/titleNice.png");
-	Image badge = LoadImage("./Images/ArrowStudios_badge.png");
+	LoadFontFile(L"./resources/fonts/OXYGENE1.TTF", "OxygeneTitolo", 75);
+	LoadFontFile(L"./resources/fonts/PUSAB.otf", "Pusab", 25);
+	Image title = LoadImage("./resources/images/static/menu/titleNice.png");
+	Image badge = LoadImage("./resources/images/static/menu/ArrowStudios_badge.png");
 
 	string suggerimenti[TIPNUMBER] = { "Rust is better", "What a nice game this is", "Mistral Vibe > Claude", "Immediate3D > Immediate2D", "MeteorZQ needs to chill out with GD", "Also check out Dice Parabox!", "Linux is superior than Windows in every possible way", "Filling the game with bugs. Please wait ...", "Why sleep when you can develop this very game?", "Visual Studio Code > Visual Studio", "Did you know that GitLab exists?", "Android is ALWAYS better than iOS", "Ram Saltman be like: \"ShArE yOuR RAM!\"", "\"L'esercizio genera successo\" - Nicola Conti", "Also check out Orbita Zero!", "We love Hyprland"};
 	DrawString(IMM2D_WIDTH / 2, YMIDDLE - 75, "CEOMETRY DASH ++", "OxygeneTitolo", 75, Green, true);
@@ -105,7 +86,7 @@ void loadingScreen() {
 	DrawRectangle(XMIDDLE + 62, YMIDDLE + 103, 88, 14, Cyan, Cyan);
 	DrawCircle(XMIDDLE + 150, YMIDDLE + 110, 7, Cyan, Cyan);
 
-	Wait(500 + (rand() % 3501));
+	Wait(200);
 
 	return;
 }
