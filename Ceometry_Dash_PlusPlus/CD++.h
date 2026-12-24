@@ -1,7 +1,9 @@
 #pragma once
 
-constexpr short XMIDDLE = (IMM2D_WIDTH / 2);
-constexpr short YMIDDLE = (IMM2D_HEIGHT / 2);
+#include "MyImmediate.h"
+
+inline constexpr short XMIDDLE = (IMM2D_WIDTH / 2);
+inline constexpr short YMIDDLE = (IMM2D_HEIGHT / 2);
 
 // PROTOTYPE ZONE
 
@@ -38,6 +40,7 @@ void notGoodImage() {
 void generalError() {
 	Clear(Red);
 	DrawString((IMM2D_WIDTH - IMM2D_WIDTH / 2), (IMM2D_HEIGHT - IMM2D_HEIGHT / 2), "A GENERAL ERROR HAS OCCURRED", "Arial", 50, Black, true);
+	Wait(10000);
 
 	return;
 }
@@ -48,10 +51,10 @@ float partialPerc(float percentage, float total) {
 
 bool isAnyMousePressed(bool mouseClick) {
 	if (mouseClick == true) {
-		return false;
+		return true;
 	}
 	else {
-		return true;
+		return false;
 	}
 }
 

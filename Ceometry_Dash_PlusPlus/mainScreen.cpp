@@ -3,8 +3,8 @@
 #define IMM2D_HEIGHT 730
 
 #include "CD++.h"
-#include "MyImmediate.h"
 #include "miniaudio.h"
+#include <cstdlib>
 #undef LoadImage  // Sdefinisco la LoadImage di miniaudio
 
 using namespace std;
@@ -19,8 +19,6 @@ void mainScreen() {
 	Image certified = LoadImage("./resources/images/static/menu/cppCertified.png");
 	LoadFontFile(L"./resources/fonts/OXYGENE1.TTF", "OxygeneTitolo", 75);
 
-	//system("start \"\" \"https://github.com/TheHectoret/Ceometry_Dash_PlusPlus\"");
-
 	while (true) {
 		UseDoubleBuffering(true);
 		DrawImage(0, 0, background);
@@ -31,16 +29,30 @@ void mainScreen() {
 		DrawImage((XMIDDLE - ImageWidth(garage) / 2) - 250, YMIDDLE - ImageHeight(garage) / 2, garage);
 		//DrawImage((XMIDDLE - ImageWidth(garage) / 2) - 250, YMIDDLE - ImageHeight(garage) / 2, garage); // Questo sarebbe per la community
 
-		DrawImage(35, IMM2D_HEIGHT - 30 - ImageHeight(githubBtn), githubBtn);
-		DrawImage(XMIDDLE - 20 - ImageWidth(options), IMM2D_HEIGHT - 40 - ImageHeight(options), options);
-		DrawImage(XMIDDLE + 20, IMM2D_HEIGHT - 40 - ImageHeight(exit), exit);
-		DrawImage(IMM2D_WIDTH - ImageWidth(certified) - 20, IMM2D_HEIGHT - ImageHeight(certified) - 20, certified);
+		DrawImage(35, winHeight - 30 - ImageHeight(githubBtn), githubBtn);
+		DrawImage(XMIDDLE - 20 - ImageWidth(options), winHeight - 40 - ImageHeight(options), options);
+		DrawImage(XMIDDLE + 20, winHeight - 40 - ImageHeight(exit), exit);
+		DrawImage(winWidth - ImageWidth(certified) - 20, winHeight - ImageHeight(certified) - 20, certified);
 
 		Present();
+		UseDoubleBuffering(false);
 
-		/*if (isAnyMousePressed(LeftMousePressed()) == true) {
-			if (MouseX() && MouseY())
-		}*/
+		//Input check for buttons
+		if (isAnyMousePressed(LeftMousePressed()) == true) {
+			if ( ((MouseX() >= XMIDDLE - ImageWidth(playBtn) / 2) && (MouseX() <= XMIDDLE + ImageWidth(playBtn) / 2))  &&  ((MouseY() >= (YMIDDLE - ImageHeight(playBtn) / 2)) && (MouseY() <= (YMIDDLE + ImageHeight(playBtn) / 2)) )) {   // Tasto "Play"
+				Clear(Red);
+				Wait(1000);
+			}  
+
+			else if ( ((MouseX() >= (XMIDDLE - ImageWidth(garage) / 2) - 250) && (MouseX() <= (XMIDDLE + ImageWidth(garage) / 2) - 250)) && ((MouseY() >= (YMIDDLE - ImageHeight(garage) / 2)) && (MouseY() <= (YMIDDLE + ImageHeight(garage) / 2)))) { // For "garage"
+				Clear(Blue);
+				Wait(1000);
+			}
+
+			else if ( ((MouseX() >= 35 && (MouseX() <= 35 + ImageWidth(githubBtn)))) && ((MouseY() >= winHeight - 30 - ImageHeight(githubBtn)) && (MouseY() <= winHeight - 30))) { //For GitHub
+				system("start \"\" \"https://github.com/TheHectoret/Ceometry_Dash_PlusPlus\"");  // Opens Windows' default browser
+			}
+		}
 		Wait(16);
 	}
 

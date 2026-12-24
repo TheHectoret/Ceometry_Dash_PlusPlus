@@ -5,10 +5,10 @@
 #define IMM2D_SCALE 1
 #define IMM2D_WIDTH 1360
 #define IMM2D_HEIGHT 730
+#define IMM2D_WINDOW_TITLE "Ceometry Dash ++"
 
-#include "MyImmediate.h"
-#include "miniaudio.h"
 #include "CD++.h"
+#include "miniaudio.h"
 #include <string>
 #include <cstdlib>
 #include <ctime>
@@ -24,6 +24,7 @@ void run() {
 	return;
 }
 
-/* APPUNTI DA DARE
-1. A riga 514 ho cambiato il nome della finestra di Immediate2D
+/*
+APPUNTI:
+1. Cambiate Height e Width di immediate2d.h in winHeight e winWidth
 */

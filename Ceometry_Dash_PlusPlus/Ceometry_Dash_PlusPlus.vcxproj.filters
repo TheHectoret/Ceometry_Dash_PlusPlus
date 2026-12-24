@@ -26,9 +26,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="immediate2d.h">
-      <Filter>File di intestazione</Filter>
-    </ClInclude>
     <ClInclude Include="CD++.h">
       <Filter>File di intestazione</Filter>
     </ClInclude>
@@ -39,6 +36,9 @@
       <Filter>File di intestazione</Filter>
     </ClInclude>
     <ClInclude Include="MyImmediate.h">
+      <Filter>File di intestazione</Filter>
+    </ClInclude>
+    <ClInclude Include="immediate2d.h">
       <Filter>File di intestazione</Filter>
     </ClInclude>
   </ItemGroup>

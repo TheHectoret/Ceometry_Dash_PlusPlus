@@ -5,7 +5,7 @@
 #define TIPNUMBER 16
 
 #include "CD++.h"
-#include "MyImmediate.h"
+//#include "MyImmediate.h"
 #include "miniaudio.h"
 #include <string>
 #undef LoadImage  // Sdefinisco la LoadImage di miniaudio
@@ -29,7 +29,7 @@ void arrowStudios() {
 	}
 	for (short i = 0; i < 71; i++) {
 		Clear(White);
-		DrawImage((IMM2D_WIDTH / 2 ) - (ImageWidth(logo) / 2), YMIDDLE - (ImageHeight(logo) / 2), logo);
+		DrawImage((winWidth / 2 ) - (ImageWidth(logo) / 2), YMIDDLE - (ImageHeight(logo) / 2), logo);
 		Wait(42);
 	}
 	Clear(White);
@@ -54,10 +54,10 @@ void loadingScreen() {
 	Image badge = LoadImage("./resources/images/static/menu/ArrowStudios_badge.png");
 
 	string suggerimenti[TIPNUMBER] = { "Rust is better", "What a nice game this is", "Mistral Vibe > Claude", "Immediate3D > Immediate2D", "MeteorZQ needs to chill out with GD", "Also check out Dice Parabox!", "Linux is superior than Windows in every possible way", "Filling the game with bugs. Please wait ...", "Why sleep when you can develop this very game?", "Visual Studio Code > Visual Studio", "Did you know that GitLab exists?", "Android is ALWAYS better than iOS", "Ram Saltman be like: \"ShArE yOuR RAM!\"", "\"L'esercizio genera successo\" - Nicola Conti", "Also check out Orbita Zero!", "We love Hyprland"};
-	DrawString(IMM2D_WIDTH / 2, YMIDDLE - 75, "CEOMETRY DASH ++", "OxygeneTitolo", 75, Green, true);
-	DrawImage(XMIDDLE - (ImageWidth(badge) / 2), (YMIDDLE - ImageHeight(badge)) + -(partialPerc(17, IMM2D_HEIGHT)), badge);
+	DrawString(winWidth / 2, YMIDDLE - 75, "CEOMETRY DASH ++", "OxygeneTitolo", 75, Green, true);
+	DrawImage(XMIDDLE - (ImageWidth(badge) / 2), (YMIDDLE - ImageHeight(badge)) + -(partialPerc(17, winHeight)), badge);
 	//DrawImage(130, YMIDDLE - (ImageHeight(title) / 2), title); // Per qualche ragione a me arcana XMIDDLE - (ImageWidth(title) / 2) non centra il titolo
-	DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT - partialPerc(20, IMM2D_HEIGHT), suggerimenti[rand() % TIPNUMBER].c_str(), "Pusab", 25, MakeColor(249, 200, 48), true);
+	DrawString(winWidth / 2, winHeight - partialPerc(20, winHeight), suggerimenti[rand() % TIPNUMBER].c_str(), "Pusab", 25, MakeColor(249, 200, 48), true);
 
 	// Loading bar 1     EVENTUALMENTE SOSTITUIRE CON CALCOLO VERO E PROPRIO PER OGNI RISOLUZIONE
 	DrawCircle(XMIDDLE - 150, YMIDDLE + 110, 7, Cyan, Cyan);

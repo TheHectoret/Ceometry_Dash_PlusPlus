@@ -65,7 +65,7 @@
 // By default, Immediate2D's virtual window is 160 pixels wide and 120 pixels
 // tall, where each virtual pixel is scaled by 5x before being drawn.
 //
-// You can check these values at runtime by using the Width, Height, and
+// You can check these values at runtime by using the winWidth, winHeight, and
 // PixelScale global variables.
 //
 // To change any of those, use additional #define lines, in the same file
@@ -99,23 +99,23 @@ using Color = unsigned int;
 constexpr Color MakeColor(int red, int green, int blue);
 
 // Here are some colors to get you started.
-static const Color Transparent =  0U;
-static const Color Black =        MakeColor(  0,   0,   0);
-static const Color Blue =         MakeColor(  0,   0, 170);
-static const Color Green =        MakeColor(  0, 170,   0);
-static const Color Cyan =         MakeColor(  0, 170, 170);
-static const Color Red =          MakeColor(170,   0,   0);
-static const Color Magenta =      MakeColor(170,   0, 170);
-static const Color Brown =        MakeColor(170,  85,   0);
-static const Color LightGray =    MakeColor(170, 170, 170);
-static const Color DarkGray =     MakeColor( 85,  85,  85);
-static const Color LightBlue =    MakeColor( 85,  85, 170);
-static const Color LightGreen =   MakeColor( 85, 255,  85);
-static const Color LightCyan =    MakeColor( 85, 255, 255);
-static const Color LightRed =     MakeColor(255,  85,  85);
-static const Color LightMagenta = MakeColor(255,  85, 255);
-static const Color Yellow =       MakeColor(255, 255,  85);
-static const Color White =        MakeColor(255, 255, 255);
+static const Color Transparent = 0U;
+static const Color Black = MakeColor(0, 0, 0);
+static const Color Blue = MakeColor(0, 0, 170);
+static const Color Green = MakeColor(0, 170, 0);
+static const Color Cyan = MakeColor(0, 170, 170);
+static const Color Red = MakeColor(170, 0, 0);
+static const Color Magenta = MakeColor(170, 0, 170);
+static const Color Brown = MakeColor(170, 85, 0);
+static const Color LightGray = MakeColor(170, 170, 170);
+static const Color DarkGray = MakeColor(85, 85, 85);
+static const Color LightBlue = MakeColor(85, 85, 170);
+static const Color LightGreen = MakeColor(85, 255, 85);
+static const Color LightCyan = MakeColor(85, 255, 255);
+static const Color LightRed = MakeColor(255, 85, 85);
+static const Color LightMagenta = MakeColor(255, 85, 255);
+static const Color Yellow = MakeColor(255, 255, 85);
+static const Color White = MakeColor(255, 255, 255);
 
 // MakeColorHSB is like MakeColor but instead of using red, green, and blue
 // values, you get to specify the hue.  This is ideal for making rainbows!
@@ -158,8 +158,8 @@ static constexpr double Degrees(double radians) { return radians * 360.0 / Tau; 
 ///////////////////////////////////////////////////////////////////////////////
 
 
-// For all of the following drawing functions, x is between 0 and Width;
-// y is between 0 and Height.
+// For all of the following drawing functions, x is between 0 and winWidth;
+// y is between 0 and winHeight.
 //
 // In computer graphics, y starts at the top of the screen and goes downward
 // as it increases. (This is upside-down from the way it's usually done in math
@@ -193,7 +193,7 @@ void DrawArc(int x, int y, float radius, float thickness, Color stroke, float st
 
 // Prints text at (x, y) using the given font and size (in points).  It is normally
 // left-justified but can be horizontally centered on x by passing true for centered.
-void DrawString(int x, int y, const char *text, const char *fontName, int fontSizePt, const Color c, bool centered = false);
+void DrawString(int x, int y, const char* text, const char* fontName, int fontSizePt, const Color c, bool centered = false);
 
 
 // Clears the screen to the given color (or Black if no color passed in).
@@ -226,7 +226,7 @@ const static Image InvalidImage = -1;
 // value around instead of calling this again and again.  Images remain loaded in
 // memory until your program ends, so calling this repeatedly for the same image
 // (say, inside a loop) will continue using more memory until your app crashes.
-Image LoadImage(const char *name);
+Image LoadImage(const char* name);
 
 // Draws an image (obtained using LoadImage) with its top-left corner at the
 // provided (x, y) coordinates at 100% scale.
@@ -305,8 +305,8 @@ bool RandomBool();
 // Generates a random integer in the interval [low, high).
 //
 // This is useful for placing things on the screen:
-//     int x = RandomInt(0, Width);
-//     int y = RandomInt(0, Height);
+//     int x = RandomInt(0, winWidth);
+//     int y = RandomInt(0, winHeight);
 //
 // Or for generating random colors:
 //     Color c = MakeColor(RandomInt(0, 256), RandomInt(0, 256), RandomInt(0, 256));
@@ -480,8 +480,8 @@ void ResetMusic();
 // which may be more challenging for beginners to read and follow.
 //
 
-extern const int Width;
-extern const int Height;
+extern const int winWidth;
+extern const int winHeight;
 extern const int PixelScale;
 
 
@@ -511,11 +511,11 @@ extern const int PixelScale;
 #endif
 
 #ifndef IMM2D_WINDOW_TITLE
-#define IMM2D_WINDOW_TITLE "Ceometry Dash ++"
+#define IMM2D_WINDOW_TITLE "Immediate 2D"
 #endif
 
-const int Width = IMM2D_WIDTH;
-const int Height = IMM2D_HEIGHT;
+const int winWidth = IMM2D_WIDTH;
+const int winHeight = IMM2D_HEIGHT;
 const int PixelScale = IMM2D_SCALE;
 
 // The standard library's min/max algorithms conflict with Microsoft's
@@ -627,7 +627,7 @@ static void imm2d_SetDirty()
     if (!imm2d_doubleBuffered) imm2d_dirty = true;
 }
 
-static const std::wstring imm2d_ToWide(const char *utf8)
+static const std::wstring imm2d_ToWide(const char* utf8)
 {
     const int wlen = ::MultiByteToWideChar(CP_UTF8, 0, utf8, -1, nullptr, 0);
     auto buffer = std::make_unique<wchar_t[]>(wlen);
@@ -698,7 +698,7 @@ double RandomDouble()
 }
 
 // GDI+ makes us work a little harder before we can save as a particular image type
-static CLSID imm2d_GetEncoderClsid(const std::wstring &format)
+static CLSID imm2d_GetEncoderClsid(const std::wstring& format)
 {
     UINT count{}, bytes{};
     Gdiplus::GetImageEncodersSize(&count, &bytes);
@@ -707,11 +707,11 @@ static CLSID imm2d_GetEncoderClsid(const std::wstring &format)
     auto codecs = std::make_unique<uint8_t[]>(bytes);
     if (!codecs) return CLSID{};
 
-    Gdiplus::GetImageEncoders(count, bytes, reinterpret_cast<Gdiplus::ImageCodecInfo *>(codecs.get()));
+    Gdiplus::GetImageEncoders(count, bytes, reinterpret_cast<Gdiplus::ImageCodecInfo*>(codecs.get()));
 
     for (UINT i = 0; i < count; ++i)
     {
-        const auto &codec = reinterpret_cast<Gdiplus::ImageCodecInfo *>(codecs.get())[i];
+        const auto& codec = reinterpret_cast<Gdiplus::ImageCodecInfo*>(codecs.get())[i];
         if (wcscmp(codec.MimeType, format.c_str()) != 0) continue;
         return codec.Clsid;
     }
@@ -727,7 +727,7 @@ void SaveImage(unsigned int suffix)
     static std::wstring desktop;
     if (desktop.empty())
     {
-        wchar_t *desktopRaw = nullptr;
+        wchar_t* desktopRaw = nullptr;
         if (SHGetKnownFolderPath(FOLDERID_Desktop, 0, NULL, &desktopRaw) != S_OK) return;
         desktop = desktopRaw;
         CoTaskMemFree(desktopRaw);
@@ -745,18 +745,18 @@ void SaveImage(unsigned int suffix)
 
 
 // If your program is going to be writing every pixel every frame, this is a simple optimization
-// over issuing Width*Height calls to DrawPixel.  Instead of spending time on the thread-safety
-// overhead Width*Height times, the entire operation is performed in bulk behind a single lock.
+// over issuing winWidth*winHeight calls to DrawPixel.  Instead of spending time on the thread-safety
+// overhead winWidth*winHeight times, the entire operation is performed in bulk behind a single lock.
 //
 // The first element in "screen" is the top-left (0, 0) pixel.  The next is (1, 0) and so on,
-// wrapping automatically to the next row once you reach (Width - 1, 0) to (0, 1).  The passed-
-// in screen must have example Width*Height elements!
+// wrapping automatically to the next row once you reach (winWidth - 1, 0) to (0, 1).  The passed-
+// in screen must have example winWidth*winHeight elements!
 //
 // To create a screen that is the right size (and fill it with a default color):
-//    std::vector<Color> screen(Width * Height, Black);
+//    std::vector<Color> screen(winWidth * winHeight, Black);
 //
 // To get the array index of a particular pixel:
-//    int index = y*Width + x;
+//    int index = y*winWidth + x;
 //
 // Which can then be used directly to set a color:
 //    screen[index] = LightBlue;
@@ -764,7 +764,7 @@ void SaveImage(unsigned int suffix)
 // And once you've placed every color value:
 //    Present(screen);
 //
-void Present(const std::vector<Color> &screen);
+void Present(const std::vector<Color>& screen);
 
 Color MakeColor(int r, int g, int b, int a)
 {
@@ -826,7 +826,7 @@ void StopAntiAliasing() { imm2d_setAntiAliasing(false); }
 
 void DrawPixel(int x, int y, Color c)
 {
-    if (x < 0 || x >= Width || y < 0 || y >= Height) return;
+    if (x < 0 || x >= winWidth || y < 0 || y >= winHeight) return;
 
     std::lock_guard<std::mutex> lock(imm2d_bitmapLock);
     if (!imm2d_graphics) return;
@@ -835,30 +835,30 @@ void DrawPixel(int x, int y, Color c)
 
     Gdiplus::Rect r(x, y, 1, 1);
     imm2d_bitmap->LockBits(&r, Gdiplus::ImageLockModeWrite, imm2d_bitmap->GetPixelFormat(), &d);
-    *reinterpret_cast<uint32_t *>(d.Scan0) = c;
+    *reinterpret_cast<uint32_t*>(d.Scan0) = c;
     imm2d_bitmap->UnlockBits(&d);
 
     imm2d_SetDirty();
 }
 
-void Present(const std::vector<Color> &screen)
+void Present(const std::vector<Color>& screen)
 {
-    if (screen.size() != Width * Height) return;
+    if (screen.size() != winWidth * winHeight) return;
 
     std::lock_guard<std::mutex> lock(imm2d_bitmapLock);
     if (!imm2d_graphics) return;
 
     Gdiplus::BitmapData d;
-    Gdiplus::Rect r(0, 0, Width, Height);
+    Gdiplus::Rect r(0, 0, winWidth, winHeight);
 
-    auto &b = imm2d_doubleBuffered ? imm2d_bitmapOther : imm2d_bitmap;
+    auto& b = imm2d_doubleBuffered ? imm2d_bitmapOther : imm2d_bitmap;
     b->LockBits(&r, Gdiplus::ImageLockModeWrite, b->GetPixelFormat(), &d);
 
-    auto dstLine = reinterpret_cast<uint32_t *>(d.Scan0);
-    for (int y = 0; y < Height; ++y)
+    auto dstLine = reinterpret_cast<uint32_t*>(d.Scan0);
+    for (int y = 0; y < winHeight; ++y)
     {
-        auto srcLine = &screen[Width * y];
-        memcpy(dstLine, srcLine, Width * sizeof(uint32_t));
+        auto srcLine = &screen[winWidth * y];
+        memcpy(dstLine, srcLine, winWidth * sizeof(uint32_t));
         dstLine += d.Stride / 4;
     }
 
@@ -868,7 +868,7 @@ void Present(const std::vector<Color> &screen)
 
 Color ReadPixel(int x, int y)
 {
-    if (x < 0 || x >= Width || y < 0 || y >= Height) return Black;
+    if (x < 0 || x >= winWidth || y < 0 || y >= winHeight) return Black;
 
     std::lock_guard<std::mutex> lock(imm2d_bitmapLock);
     if (!imm2d_graphics) return Black;
@@ -994,7 +994,7 @@ void DrawRectangle(int x, int y, int width, int height, Color fill, Color stroke
     imm2d_SetDirty();
 }
 
-void DrawString(int x, int y, const char *text, const char *fontName, int fontPtSize, const Color c, bool centered)
+void DrawString(int x, int y, const char* text, const char* fontName, int fontPtSize, const Color c, bool centered)
 {
     if (!text || !fontName) return;
     if (fontPtSize < 1 || !text[0]) return;
@@ -1010,7 +1010,7 @@ void DrawString(int x, int y, const char *text, const char *fontName, int fontPt
 
         imm2d_fonts[key] = std::make_unique<Gdiplus::Font>(imm2d_ToWide(name.c_str()).c_str(), static_cast<Gdiplus::REAL>(size));
         return &imm2d_fonts[key];
-    };
+        };
 
     const auto wide = imm2d_ToWide(text);
     const auto font = getFont(fontName, fontPtSize);
@@ -1034,7 +1034,7 @@ void Clear(Color c)
     imm2d_SetDirty();
 }
 
-Gdiplus::Bitmap *imm2d_CheckedLoad(Gdiplus::Bitmap *b)
+Gdiplus::Bitmap* imm2d_CheckedLoad(Gdiplus::Bitmap* b)
 {
     // It's not enough to try and load a GDI+ bitmap.  It can return
     // a valid pointer even when it wasn't able to load anything. You
@@ -1047,7 +1047,7 @@ Gdiplus::Bitmap *imm2d_CheckedLoad(Gdiplus::Bitmap *b)
     return nullptr;
 }
 
-Gdiplus::Bitmap *imm2d_LoadResourceImage(const char *resourceName)
+Gdiplus::Bitmap* imm2d_LoadResourceImage(const char* resourceName)
 {
     const HRSRC id = FindResourceA(nullptr, resourceName, "IMAGES");
     if (!id) return nullptr;
@@ -1058,13 +1058,13 @@ Gdiplus::Bitmap *imm2d_LoadResourceImage(const char *resourceName)
     const auto resource = LoadResource(nullptr, id);
     if (!resource) return nullptr;
 
-    void *bytes = LockResource(resource);
+    void* bytes = LockResource(resource);
     if (!bytes) { FreeResource(resource); return nullptr; }
 
-    IStream *stream = SHCreateMemStream(static_cast<BYTE*>(bytes), size);
+    IStream* stream = SHCreateMemStream(static_cast<BYTE*>(bytes), size);
     if (!stream) { FreeResource(resource); return nullptr; }
 
-    auto *result = imm2d_CheckedLoad(Gdiplus::Bitmap::FromStream(stream));
+    auto* result = imm2d_CheckedLoad(Gdiplus::Bitmap::FromStream(stream));
     stream->Release();
     FreeResource(resource);
 
@@ -1072,15 +1072,15 @@ Gdiplus::Bitmap *imm2d_LoadResourceImage(const char *resourceName)
     return result;
 }
 
-Gdiplus::Bitmap *imm2d_LoadBase64Image(const char *base64)
+Gdiplus::Bitmap* imm2d_LoadBase64Image(const char* base64)
 {
     // Base64 decoding snippet adapted from https://stackoverflow.com/a/34571089
 
-    static const std::vector<int> T = []{
+    static const std::vector<int> T = [] {
         std::vector<int> lookup(256, -1);
         for (int i = 0; i < 64; i++) lookup["ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"[i]] = i;
         return lookup;
-    }();
+        }();
 
     std::string decoded;
     unsigned int val = 0;
@@ -1102,10 +1102,10 @@ Gdiplus::Bitmap *imm2d_LoadBase64Image(const char *base64)
 
     if (decoded.empty()) return nullptr;
 
-    IStream *stream = SHCreateMemStream((const BYTE*)decoded.data(), (UINT)decoded.size());
+    IStream* stream = SHCreateMemStream((const BYTE*)decoded.data(), (UINT)decoded.size());
     if (!stream) return nullptr;
 
-    auto *result = imm2d_CheckedLoad(Gdiplus::Bitmap::FromStream(stream));
+    auto* result = imm2d_CheckedLoad(Gdiplus::Bitmap::FromStream(stream));
     stream->Release();
 
     return result;
@@ -1117,7 +1117,7 @@ Gdiplus::Bitmap *imm2d_LoadBase64Image(const char *base64)
 #undef LoadImage
 #endif
 
-Image LoadImage(const char *name)
+Image LoadImage(const char* name)
 {
     if (!name) return InvalidImage;
 
@@ -1126,7 +1126,7 @@ Image LoadImage(const char *name)
 
     // Try the Base64 case from the outset (which fails almost immediately
     // if the string being passed in isn't actually Base64 data)
-    Gdiplus::Bitmap *result = imm2d_LoadBase64Image(name);
+    Gdiplus::Bitmap* result = imm2d_LoadBase64Image(name);
 
     // TODO: After 50 images, start storing a path-->Image map and checking it before re-loading.
     //       (This gets trickier with huge Base64-encoded inputs.  Maybe hash-->Image, instead?)
@@ -1155,18 +1155,18 @@ Image LoadImage(const char *name)
         const UINT bufferSize = result->GetPropertyItemSize(PropertyTagFrameDelay);
         auto itemBuffer = std::make_unique<uint8_t[]>(bufferSize);
 
-        auto *item = reinterpret_cast<Gdiplus::PropertyItem *>(itemBuffer.get());
+        auto* item = reinterpret_cast<Gdiplus::PropertyItem*>(itemBuffer.get());
         result->GetPropertyItem(PropertyTagFrameDelay, bufferSize, item);
-        const auto *frameCentiSeconds = reinterpret_cast<long*>(item->value);
+        const auto* frameCentiSeconds = reinterpret_cast<long*>(item->value);
 
         // TODO: What do "infinite"-length frames at the end of a GIF look like?
         // TODO: What does PropertyTagLoopCount look like?  Is that how we detect infinite loops?
 
-        auto &sum = imm2d_imageFrameSumMs.back();
+        auto& sum = imm2d_imageFrameSumMs.back();
         for (size_t i = 0; i < frameCount; ++i)
         {
             const auto cSec = frameCentiSeconds[i];
-            
+
             // TODO: If "infinite"-length frames are anywhere near LONG_MAX, we should check for overflows
             sum += cSec;
             imm2d_imageFrameCumulativeCentiSeconds.push_back(sum);
@@ -1187,7 +1187,7 @@ void DrawImage(int x, int y, Image i)
     std::lock_guard<std::mutex> lock2(imm2d_mediaLock);
     if (imm2d_images.size() <= static_cast<size_t>(i)) return;
 
-    auto *image = imm2d_images[i].get();
+    auto* image = imm2d_images[i].get();
     const auto count = imm2d_imageFrameCount[i];
     if (count > 0)
     {
@@ -1300,7 +1300,7 @@ static LRESULT CALLBACK imm2d_WndProc(HWND wnd, UINT msg, WPARAM w, LPARAM l)
         if (!hbitmap)
         {
             bitmapDC = CreateCompatibleDC(hdc);
-            hbitmap = CreateCompatibleBitmap(hdc, Width, Height);
+            hbitmap = CreateCompatibleBitmap(hdc, winWidth, winHeight);
         }
 
         HANDLE old = SelectObject(bitmapDC, hbitmap);
@@ -1310,10 +1310,10 @@ static LRESULT CALLBACK imm2d_WndProc(HWND wnd, UINT msg, WPARAM w, LPARAM l)
             Gdiplus::Graphics hdcG(bitmapDC);
 
             hdcG.SetInterpolationMode(Gdiplus::InterpolationModeNearestNeighbor);
-            hdcG.DrawImage(imm2d_doubleBuffered ? imm2d_bitmapOther.get() : imm2d_bitmap.get(), 0, 0, 0, 0, Width, Height, Gdiplus::UnitPixel);
+            hdcG.DrawImage(imm2d_doubleBuffered ? imm2d_bitmapOther.get() : imm2d_bitmap.get(), 0, 0, 0, 0, winWidth, winHeight, Gdiplus::UnitPixel);
         }
 
-        StretchBlt(hdc, 0, 0, Width * PixelScale, Height * PixelScale, bitmapDC, 0, 0, Width, Height, SRCCOPY);
+        StretchBlt(hdc, 0, 0, winWidth * PixelScale, winHeight * PixelScale, bitmapDC, 0, 0, winWidth, winHeight, SRCCOPY);
         SelectObject(bitmapDC, old);
 
         EndPaint(wnd, &ps);
@@ -1360,8 +1360,8 @@ static DWORD WINAPI imm2d_threadProc(LPVOID) { run(); return 0; }
 
 int WINAPI WinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int cmdShow)
 {
-    if constexpr (Width <= 0) { MessageBox(0, TEXT("IMM2D_WIDTH must be greater than 0."), TEXT("Bad Width"), MB_ICONERROR); return 1; }
-    if constexpr (Height <= 0) { MessageBox(0, TEXT("IMM2D_HEIGHT must be greater than 0."), TEXT("Bad Height"), MB_ICONERROR); return 1; }
+    if constexpr (winWidth <= 0) { MessageBox(0, TEXT("IMM2D_WIDTH must be greater than 0."), TEXT("Bad winWidth"), MB_ICONERROR); return 1; }
+    if constexpr (winHeight <= 0) { MessageBox(0, TEXT("IMM2D_HEIGHT must be greater than 0."), TEXT("Bad winHeight"), MB_ICONERROR); return 1; }
     if constexpr (PixelScale <= 0) { MessageBox(0, TEXT("IMM2D_SCALE must be greater than 0."), TEXT("Bad PixelScale"), MB_ICONERROR); return 1; }
 
     WNDCLASS wc{ CS_OWNDC, imm2d_WndProc, 0, 0, instance, LoadIcon(nullptr, IDI_APPLICATION), LoadCursor(nullptr, IDC_ARROW), (HBRUSH)(COLOR_WINDOW + 1), nullptr, TEXT("Immediate2D") };
@@ -1369,7 +1369,7 @@ int WINAPI WinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE, _In_ LPSTR, _In_
 
     const DWORD style = WS_OVERLAPPED | WS_SYSMENU | WS_CAPTION;
 
-    RECT r{ 0, 0, Width * PixelScale, Height * PixelScale };
+    RECT r{ 0, 0, winWidth * PixelScale, winHeight * PixelScale };
     AdjustWindowRect(&r, style, FALSE);
 
     HWND wnd = CreateWindow(TEXT("Immediate2D"), TEXT(IMM2D_WINDOW_TITLE), style, CW_USEDEFAULT, CW_USEDEFAULT, r.right - r.left, r.bottom - r.top, nullptr, nullptr, instance, nullptr);
@@ -1382,8 +1382,8 @@ int WINAPI WinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE, _In_ LPSTR, _In_
     Gdiplus::GdiplusStartupInput gdiplusStartupInput;
     GdiplusStartup(&gdiPlusToken, &gdiplusStartupInput, NULL);
 
-    imm2d_bitmap = std::make_unique<Gdiplus::Bitmap>(Width, Height);
-    imm2d_bitmapOther = std::make_unique<Gdiplus::Bitmap>(Width, Height);
+    imm2d_bitmap = std::make_unique<Gdiplus::Bitmap>(winWidth, winHeight);
+    imm2d_bitmapOther = std::make_unique<Gdiplus::Bitmap>(winWidth, winHeight);
     imm2d_graphics = std::make_unique<Gdiplus::Graphics>(imm2d_bitmap.get());
     imm2d_graphicsOther = std::make_unique<Gdiplus::Graphics>(imm2d_bitmapOther.get());
     StopAntiAliasing();
