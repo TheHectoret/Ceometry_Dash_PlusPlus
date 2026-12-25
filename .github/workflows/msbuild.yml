@@ -6,11 +6,9 @@
 
 name: MSBuild
 
-# Run this workflow whenever code is pushed to, or a pull request targets, the master branch.
+# Run this workflow whenever code is pushed to the master branch.
 on:
   push:
-    branches: [ "master" ]
-  pull_request:
     branches: [ "master" ]
 
 env:
