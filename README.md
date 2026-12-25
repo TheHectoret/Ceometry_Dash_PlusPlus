@@ -1,12 +1,10 @@
 # Ceometry_Dash_PlusPlus
-
 <div align="center">
 
-<img source=".\Markdown attachments\ArrowStudios_badge.png">
-<img source=".\Markdown attachments\cppCertified.png">
+<img src="/Markdown attachments/ArrowStudios_badge.png">
+<img src="/Markdown attachments/cppCertified.png">
 
 </div>
-
 ## Introduction
 
 This repo contains my recreation of Geometry Dash in C++ using [Immediate 2D](https://github.com/npiegdon/immediate2d) as the graphical stack.
@@ -31,7 +29,7 @@ git clone https://github.com/TheHectoret/Ceometry_Dash_PlusPlus.git
 **in a shell**.
 OR you can clone it using Visual Studio's integrated system:
 
-<img source=".\Markdown attachments\screenshotVS.png" align="center">
+<img src="/Markdown attachments/screenshotVS.png" align="center">
 
 ## Project structure
 I've organized this project as much as I could.
