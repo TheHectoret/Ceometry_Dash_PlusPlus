@@ -5,6 +5,7 @@
 <img src="/Markdown attachments/cppCertified.png">
 
 </div>
+
 ## Introduction
 
 This repo contains my recreation of Geometry Dash in C++ using [Immediate 2D](https://github.com/npiegdon/immediate2d) as the graphical stack.
@@ -54,7 +55,4 @@ I also recommend this if you would like to add to it a certain feature, like ful
 ## Roadmap / milestones
 You can see this project's milestone at the [GitHub Milestones](https://github.com/TheHectoret/Ceometry_Dash_PlusPlus/milestones) (they are still getting put down :( ).
 ## License
-See [LICENSE.md](./LICENSE.md)
-
----
-This README was written by a human.
+See [LICENSE.md](./LICENSE.md).
