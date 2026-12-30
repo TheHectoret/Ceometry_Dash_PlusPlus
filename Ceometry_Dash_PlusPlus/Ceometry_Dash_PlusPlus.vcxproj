@@ -139,8 +139,10 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="levelMenu.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="mainScreen.cpp" />
+    <ClCompile Include="garage.cpp" />
     <ClCompile Include="startup.cpp" />
   </ItemGroup>
   <ItemGroup>

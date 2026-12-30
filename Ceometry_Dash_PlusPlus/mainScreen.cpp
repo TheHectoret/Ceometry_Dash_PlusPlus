@@ -5,11 +5,12 @@
 #include "CD++.h"
 #include "miniaudio.h"
 #include <cstdlib>
+#include <chrono>
 #undef LoadImage  // Sdefinisco la LoadImage di miniaudio
 
 using namespace std;
 
-void mainScreen() {
+void mainScreen(short& returnFunction) {
 	Image background = LoadImage("./resources/images/gifs/backgroundVideo.gif");
 	Image playBtn = LoadImage("./resources/images/static/menu/mainMenuPlay.png");
 	Image garage = LoadImage("./resources/images/static/menu/customize.png");
@@ -40,17 +41,17 @@ void mainScreen() {
 		//Input check for buttons
 		if (isAnyMousePressed(LeftMousePressed()) == true) {
 			if ( ((MouseX() >= XMIDDLE - ImageWidth(playBtn) / 2) && (MouseX() <= XMIDDLE + ImageWidth(playBtn) / 2))  &&  ((MouseY() >= (YMIDDLE - ImageHeight(playBtn) / 2)) && (MouseY() <= (YMIDDLE + ImageHeight(playBtn) / 2)) )) {   // Tasto "Play"
-				Clear(Red);
-				Wait(1000);
+				returnFunction = 2;
+				return;
 			}  
 
 			else if ( ((MouseX() >= (XMIDDLE - ImageWidth(garage) / 2) - 250) && (MouseX() <= (XMIDDLE + ImageWidth(garage) / 2) - 250)) && ((MouseY() >= (YMIDDLE - ImageHeight(garage) / 2)) && (MouseY() <= (YMIDDLE + ImageHeight(garage) / 2)))) { // For "garage"
-				Clear(Blue);
-				Wait(1000);
+				returnFunction = 3;
+				return;
 			}
 
 			else if ( ((MouseX() >= 35 && (MouseX() <= 35 + ImageWidth(githubBtn)))) && ((MouseY() >= winHeight - 30 - ImageHeight(githubBtn)) && (MouseY() <= winHeight - 30))) { //For GitHub
-				system("start \"\" \"https://github.com/TheHectoret/Ceometry_Dash_PlusPlus\"");  // Opens Windows' default browser
+				system("start \"\" \"https://github.com/TheHectoret/Ceometry_Dash_PlusPlus\"");  // Opens Windows' default browser with this project's GitHub page
 			}
 		}
 		Wait(16);

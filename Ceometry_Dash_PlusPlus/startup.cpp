@@ -13,6 +13,9 @@
 using namespace std;
 
 void arrowStudios() {
+	ma_engine engine;
+	ma_engine_init(NULL, &engine);
+
 	Image logo = LoadImage("./resources/images/gifs/Arrow_StudiosGIF.gif");
 	Image cppTeam = LoadImage("./resources/images/static/menu/Approved C++.png");
 
@@ -27,6 +30,9 @@ void arrowStudios() {
 		notGoodImage();
 		return;
 	}
+
+	//ma_engine_play_sound(&engine, "./resources/audio/menu/Arrow_StudiosMP3.mp3", );
+
 	for (short i = 0; i < 71; i++) {
 		Clear(White);
 		DrawImage((winWidth / 2 ) - (ImageWidth(logo) / 2), YMIDDLE - (ImageHeight(logo) / 2), logo);
@@ -35,6 +41,8 @@ void arrowStudios() {
 	Clear(White);
 	DrawImage(XMIDDLE - (ImageWidth(cppTeam) / 2), YMIDDLE - (ImageHeight(cppTeam) / 2), cppTeam);
 	Wait(3500);
+
+	return;
 }
 
 void loadingScreen() {

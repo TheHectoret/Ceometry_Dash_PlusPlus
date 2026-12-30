@@ -17,9 +17,25 @@ using namespace std;
 void run() {
 	srand(time(NULL));
 
+	short functionToCall = 1;
+
 	arrowStudios();
 	loadingScreen();
-	mainScreen();
+	while (true) {
+		switch (functionToCall) {
+		case 1:
+			mainScreen(functionToCall);
+			break;
+		case 2:
+			levelMenu(functionToCall);
+			break;
+		case 3:
+			garage(functionToCall);
+			break;
+		default:
+			generalError();
+		}
+	}
 
 	return;
 }
