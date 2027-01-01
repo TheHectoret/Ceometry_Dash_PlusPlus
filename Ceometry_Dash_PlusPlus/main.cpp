@@ -2,34 +2,32 @@
 #define MINIAUDIO_IMPLEMENTATION
 #define CDPlusPlus_IMPLEMENTATION
 
-#define IMM2D_SCALE 1
-#define IMM2D_WIDTH 1360
-#define IMM2D_HEIGHT 730
-#define IMM2D_WINDOW_TITLE "Ceometry Dash ++"
-
 #include "CD++.h"
 #include "miniaudio.h"
 #include <string>
-#include <cstdlib>
-#include <ctime>
+#undef LoadImage  // Sdefinisco la LoadImage di miniaudio
+
 using namespace std;
 
 void run() {
-	srand(time(NULL));
-
 	short functionToCall = 1;
 
-	arrowStudios();
-	loadingScreen();
+	//arrowStudios();
+	//loadingScreen();
 	while (true) {
 		switch (functionToCall) {
 		case 1:
+			goto menuLevel;  // FOR DEBUGGING PURPOSES ONLY: REMOVE THIS HORRENDOUS THING WHEN NOT DEBUGGING
+
+			screenMain:
 			mainScreen(functionToCall);
 			break;
 		case 2:
+			menuLevel:
 			levelMenu(functionToCall);
 			break;
 		case 3:
+			theGarage:
 			garage(functionToCall);
 			break;
 		default:

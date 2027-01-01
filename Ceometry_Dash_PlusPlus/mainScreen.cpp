@@ -1,23 +1,18 @@
-#define IMM2D_SCALE 1
-#define IMM2D_WIDTH 1360
-#define IMM2D_HEIGHT 730
-
 #include "CD++.h"
 #include "miniaudio.h"
-#include <cstdlib>
 #include <chrono>
 #undef LoadImage  // Sdefinisco la LoadImage di miniaudio
 
 using namespace std;
 
 void mainScreen(short& returnFunction) {
-	Image background = LoadImage("./resources/images/gifs/backgroundVideo.gif");
-	Image playBtn = LoadImage("./resources/images/static/menu/mainMenuPlay.png");
-	Image garage = LoadImage("./resources/images/static/menu/customize.png");
-	Image githubBtn = LoadImage("./resources/images/static/menu/githubBtn.png");
-	Image options = LoadImage("./resources/images/static/menu/optionsBtn.png");
-	Image exit = LoadImage("./resources/images/static/menu/exitBtn.png");
-	Image certified = LoadImage("./resources/images/static/menu/cppCertified.png");
+	static Image background = LoadImage("./resources/images/gifs/backgroundVideo.gif");  // All these variables are declared as static since it has the advantage of only loading them 1 time, compared to every single time. It's noticeable when going back and forth between the menus
+	static Image playBtn = LoadImage("./resources/images/static/menu/mainMenuPlay.png");
+	static Image garage = LoadImage("./resources/images/static/menu/customize.png");
+	static Image githubBtn = LoadImage("./resources/images/static/menu/githubBtn.png");
+	static Image options = LoadImage("./resources/images/static/menu/optionsBtn.png");
+	static Image exitBtn = LoadImage("./resources/images/static/menu/exitBtn.png");
+	static Image certified = LoadImage("./resources/images/static/menu/cppCertified.png");
 	LoadFontFile(L"./resources/fonts/OXYGENE1.TTF", "OxygeneTitolo", 75);
 
 	while (true) {
@@ -32,7 +27,7 @@ void mainScreen(short& returnFunction) {
 
 		DrawImage(35, winHeight - 30 - ImageHeight(githubBtn), githubBtn);
 		DrawImage(XMIDDLE - 20 - ImageWidth(options), winHeight - 40 - ImageHeight(options), options);
-		DrawImage(XMIDDLE + 20, winHeight - 40 - ImageHeight(exit), exit);
+		DrawImage(XMIDDLE + 20, winHeight - 40 - ImageHeight(exitBtn), exitBtn);
 		DrawImage(winWidth - ImageWidth(certified) - 20, winHeight - ImageHeight(certified) - 20, certified);
 
 		Present();
@@ -54,7 +49,7 @@ void mainScreen(short& returnFunction) {
 				system("start \"\" \"https://github.com/TheHectoret/Ceometry_Dash_PlusPlus\"");  // Opens Windows' default browser with this project's GitHub page
 			}
 		}
-		Wait(16);
+		Wait(fpsWait);
 	}
 
 	return;

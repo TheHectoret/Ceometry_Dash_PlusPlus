@@ -1,11 +1,6 @@
-#define IMM2D_SCALE 1
-#define IMM2D_WIDTH 1360
-#define IMM2D_HEIGHT 730
-
-#define TIPNUMBER 16
+#define TIPNUMBER 17
 
 #include "CD++.h"
-//#include "MyImmediate.h"
 #include "miniaudio.h"
 #include <string>
 #undef LoadImage  // Sdefinisco la LoadImage di miniaudio
@@ -13,8 +8,8 @@
 using namespace std;
 
 void arrowStudios() {
-	ma_engine engine;
-	ma_engine_init(NULL, &engine);
+	//ma_engine engine;
+	//ma_engine_init(NULL, &engine);
 
 	Image logo = LoadImage("./resources/images/gifs/Arrow_StudiosGIF.gif");
 	Image cppTeam = LoadImage("./resources/images/static/menu/Approved C++.png");
@@ -22,11 +17,7 @@ void arrowStudios() {
 	//Image logo = 0;
 	//Image cppTeam = 0;
 
-	if (logo == InvalidImage) {
-		notGoodImage();
-		return;
-	}
-	if (cppTeam == InvalidImage) {
+	if (logo == InvalidImage || cppTeam == InvalidImage) {
 		notGoodImage();
 		return;
 	}
@@ -38,6 +29,7 @@ void arrowStudios() {
 		DrawImage((winWidth / 2 ) - (ImageWidth(logo) / 2), YMIDDLE - (ImageHeight(logo) / 2), logo);
 		Wait(42);
 	}
+
 	Clear(White);
 	DrawImage(XMIDDLE - (ImageWidth(cppTeam) / 2), YMIDDLE - (ImageHeight(cppTeam) / 2), cppTeam);
 	Wait(3500);
@@ -47,7 +39,6 @@ void arrowStudios() {
 
 void loadingScreen() {
 	Image background = LoadImage("./resources/images/static/menu/blueBackground.png");
-	//Clear(Blue);
 	DrawImage(0, 0, background);
 
 	// Progress' bar outline
@@ -61,34 +52,35 @@ void loadingScreen() {
 	Image title = LoadImage("./resources/images/static/menu/titleNice.png");
 	Image badge = LoadImage("./resources/images/static/menu/ArrowStudios_badge.png");
 
-	string suggerimenti[TIPNUMBER] = { "Rust is better", "What a nice game this is", "Mistral Vibe > Claude", "Immediate3D > Immediate2D", "MeteorZQ needs to chill out with GD", "Also check out Dice Parabox!", "Linux is superior than Windows in every possible way", "Filling the game with bugs. Please wait ...", "Why sleep when you can develop this very game?", "Visual Studio Code > Visual Studio", "Did you know that GitLab exists?", "Android is ALWAYS better than iOS", "Ram Saltman be like: \"ShArE yOuR RAM!\"", "\"L'esercizio genera successo\" - Nicola Conti", "Also check out Orbita Zero!", "We love Hyprland"};
+	string suggerimenti[TIPNUMBER] = { "Rust is better", "What a nice game this is", "Mistral Vibe > Claude", "Immediate3D > Immediate2D", "MeteorZQ needs to chill out with GD", "Also check out Dice Parabox!", "Linux is superior than Windows in every possible way", "Filling the game with bugs. Please wait ...", "Why sleep when you can develop this very game?", "Visual Studio Code > Visual Studio", "Did you know that GitLab exists?", "Android is ALWAYS better than iOS", "Ram Saltman be like: \"ShArE yOuR RAM!\"", "\"L'esercizio genera successo\" - Nicola Conti", "Also check out Orbita Zero!", "We love Hyprland", "30 FPS?! Why are you doing this to yourself...?"};
 	DrawString(winWidth / 2, YMIDDLE - 75, "CEOMETRY DASH ++", "OxygeneTitolo", 75, Green, true);
 	DrawImage(XMIDDLE - (ImageWidth(badge) / 2), (YMIDDLE - ImageHeight(badge)) + -(partialPerc(17, winHeight)), badge);
 	//DrawImage(130, YMIDDLE - (ImageHeight(title) / 2), title); // Per qualche ragione a me arcana XMIDDLE - (ImageWidth(title) / 2) non centra il titolo
-	DrawString(winWidth / 2, winHeight - partialPerc(20, winHeight), suggerimenti[rand() % TIPNUMBER].c_str(), "Pusab", 25, MakeColor(249, 200, 48), true);
+	if (fpsWait == 33) DrawString(winWidth / 2, winHeight - partialPerc(20, winHeight), suggerimenti[RandomInt(0, TIPNUMBER)].c_str(), "Pusab", 25, MakeColor(249, 200, 48), true);
+	else DrawString(winWidth / 2, winHeight - partialPerc(20, winHeight), suggerimenti[RandomInt(0, TIPNUMBER - 1)].c_str(), "Pusab", 25, MakeColor(249, 200, 48), true);
 
-	// Loading bar 1     EVENTUALMENTE SOSTITUIRE CON CALCOLO VERO E PROPRIO PER OGNI RISOLUZIONE
+	// Loading bar 1     SOSTITUIRE CON CALCOLO VERO E PROPRIO PER OGNI RISOLUZIONE
 	DrawCircle(XMIDDLE - 150, YMIDDLE + 110, 7, Cyan, Cyan);
 
-	Wait(1000 + (rand() % 2001));
+	Wait(RandomInt(1000, 2001));
 
 	// Loading bar 2
 	DrawRectangle(XMIDDLE - 150, YMIDDLE + 103, 124, 14, Cyan, Cyan);
 	DrawCircle(XMIDDLE - 26, YMIDDLE + 110, 7, Cyan, Cyan);
 
-	Wait(1500 + (rand() % 2001));
+	Wait(RandomInt(1500, 2001));
 
 	// Loading bar 3 fino a qui
 	DrawRectangle(XMIDDLE - 26, YMIDDLE + 103, 55, 14, Cyan, Cyan);
 	DrawCircle(XMIDDLE + 29, YMIDDLE + 110, 7, Cyan, Cyan);
 
-	Wait(500 + (rand() % 3501));
+	Wait(RandomInt(500, 3501));
 
 	// Loading bar 4
 	DrawRectangle(XMIDDLE + 29, YMIDDLE + 103, 33, 14, Cyan, Cyan);
 	DrawCircle(XMIDDLE + 62, YMIDDLE + 110, 7, Cyan, Cyan);
 
-	Wait(500 + (rand() % 3501));
+	Wait(RandomInt(500, 1801));
 
 	// Loading bar 5
 	DrawRectangle(XMIDDLE + 62, YMIDDLE + 103, 88, 14, Cyan, Cyan);
