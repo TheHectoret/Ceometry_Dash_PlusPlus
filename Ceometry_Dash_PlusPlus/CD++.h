@@ -37,13 +37,15 @@ void loadingBar(short progress);
 
 void generalError();
 
-bool isAnyMousePressed(bool mouseClick);
+bool isAnyMousePressed(bool mouseClick, bool& isAlreadyPressed);
 
 void levelMenu(short& returnFunction);
 
 void garage(short& returnFunction);
 
 void DrawFilledSquircle(int x, int y, int base, int height, int cornerRadius, Color color);
+
+extern void DrawTable(Image& bg);
 
 //////////////////////////////////////////////////////////
 
@@ -70,8 +72,15 @@ float partialPerc(float percentage, float total) {
 	return (total * percentage) / 100;
 }
 
-bool isAnyMousePressed(bool mouseClick) {
-	if (mouseClick == true) return true;
+bool isAnyMousePressed(bool mouseClick, bool& isAlreadyPressed) {
+	if (isAlreadyPressed == false && mouseClick == true) {
+		isAlreadyPressed = true;
+		return true;
+	}
+	else if (isAlreadyPressed == true && mouseClick == false) {
+		isAlreadyPressed = false;
+		return false;
+	}
 	else return false;
 }
 

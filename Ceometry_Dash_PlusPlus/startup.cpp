@@ -53,9 +53,8 @@ void loadingScreen() {
 	Image badge = LoadImage("./resources/images/static/menu/ArrowStudios_badge.png");
 
 	string suggerimenti[TIPNUMBER] = { "Rust is better", "What a nice game this is", "Mistral Vibe > Claude", "Immediate3D > Immediate2D", "MeteorZQ needs to chill out with GD", "Also check out Dice Parabox!", "Linux is superior than Windows in every possible way", "Filling the game with bugs. Please wait ...", "Why sleep when you can develop this very game?", "Visual Studio Code > Visual Studio", "Did you know that GitLab exists?", "Android is ALWAYS better than iOS", "Ram Saltman be like: \"ShArE yOuR RAM!\"", "\"L'esercizio genera successo\" - Nicola Conti", "Also check out Orbita Zero!", "We love Hyprland", "30 FPS?! Why are you doing this to yourself...?"};
-	DrawString(winWidth / 2, YMIDDLE - 75, "CEOMETRY DASH ++", "OxygeneTitolo", 75, Green, true);
+	DrawString(winWidth / 2, YMIDDLE - 75, "CEOMETRY DASH ++", "OxygeneTitolo", 75, MakeColor(142, 248, 58), true);
 	DrawImage(XMIDDLE - (ImageWidth(badge) / 2), (YMIDDLE - ImageHeight(badge)) + -(partialPerc(17, winHeight)), badge);
-	//DrawImage(130, YMIDDLE - (ImageHeight(title) / 2), title); // Per qualche ragione a me arcana XMIDDLE - (ImageWidth(title) / 2) non centra il titolo
 	if (fpsWait == 33) DrawString(winWidth / 2, winHeight - partialPerc(20, winHeight), suggerimenti[RandomInt(0, TIPNUMBER)].c_str(), "Pusab", 25, MakeColor(249, 200, 48), true);
 	else DrawString(winWidth / 2, winHeight - partialPerc(20, winHeight), suggerimenti[RandomInt(0, TIPNUMBER - 1)].c_str(), "Pusab", 25, MakeColor(249, 200, 48), true);
 

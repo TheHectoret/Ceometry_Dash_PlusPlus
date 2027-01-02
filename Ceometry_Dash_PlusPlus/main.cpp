@@ -12,12 +12,14 @@ using namespace std;
 void run() {
 	short functionToCall = 1;
 
-	//arrowStudios();
-	//loadingScreen();
+	arrowStudios();
+	loadingScreen();
 	while (true) {
 		switch (functionToCall) {
+		case 0:
+
 		case 1:
-			goto menuLevel;  // FOR DEBUGGING PURPOSES ONLY: REMOVE THIS HORRENDOUS THING WHEN NOT DEBUGGING
+			//goto menuLevel;  // FOR DEBUGGING PURPOSES ONLY: REMOVE THIS HORRENDOUS THING WHEN NOT DEBUGGING
 
 			screenMain:
 			mainScreen(functionToCall);
